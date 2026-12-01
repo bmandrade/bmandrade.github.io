@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Projects · {{ site.short_name }}{% endblock %}
+{% block main %}
+<h1>Projects</h1>
+<p class="lede">{{ projects.intro | md }}</p>
+
+<ul class="toc">
+{% for p in projects.projects %}
+  <li><a href="#{{ p.slug }}">{{ p.title }}</a> <span class="meta">— {{ p.status }}</span></li>
+{% endfor %}
+</ul>
+
+{% for p in projects.projects %}
+<section class="project" id="{{ p.slug }}">
+  <h2>{{ p.title }}</h2>
+  <p class="meta">{{ p.dates | md }} · {{ p.status | md }}</p>
+  {{ p.summary | mdblock }}
+  <dl class="fields">
+    <dt>Question</dt><dd>{{ p.question | md }}</dd>
+    <dt>Methods</dt><dd>{{ p.methods | join(", ") | md }}</dd>
+    <dt>{{ "Results" if p.results_label is not defined else p.results_label }}</dt><dd>{{ p.results | md }}</dd>
+    {% if p.my_role %}<dt>My part</dt><dd>{{ p.my_role | md }}</dd>{% endif %}
+    {% if p.links %}
+    <dt>Links</dt><dd>{% for l in p.links %}{% if l.url %}<a href="{{ l.url }}">{{ l.label }}</a>{% else %}{{ l.label }}: {{ l.placeholder | md }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</dd>
+    {% endif %}
+    {% if p.notes %}
+    <dt>Notes</dt><dd>{% for s in p.notes %}{% if s in notes_by_slug %}<a href="{{ root }}notes/{{ s }}.html">{{ notes_by_slug[s].title }}</a>{% if not loop.last %} · {% endif %}{% endif %}{% endfor %}</dd>
+    {% endif %}
+  </dl>
+  {% for f in p.figures or [] %}
+  <figure><img src="{{ root }}{{ f.src }}" alt="{{ f.alt or f.caption }}"><figcaption>{{ f.caption | md }}</figcaption></figure>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

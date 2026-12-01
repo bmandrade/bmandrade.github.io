@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}CV · {{ site.short_name }}{% endblock %}
+{% block main %}
+<h1>Curriculum vitae</h1>
+<p class="meta">
+{% if site.cv_pdf_exists %}<a href="{{ root }}files/cv.pdf">Download PDF</a>{% else %}<span class="todo">put your PDF at static/files/cv.pdf and the download link appears here</span>{% endif %}
+</p>
+
+{% macro entries(items) %}
+<ul class="cv">
+{% for e in items %}
+  <li><span class="when">{{ e.when | md }}</span>
+    <span class="what"><b>{{ e.what | md }}</b>{% if e.where %}, {{ e.where | md }}{% endif %}
+    {% if e.detail %}<br>{{ e.detail | md }}{% endif %}</span></li>
+{% endfor %}
+</ul>
+{% endmacro %}
+
+<h2>Education</h2>
+{{ entries(cv.education) }}
+
+<h2>Research experience</h2>
+{{ entries(cv.research) }}
+
+<h2>Publications</h2>
+<ul class="plain">
+{% for sec in pubs.sections %}{% for p in sec["items"] %}
+  <li>{{ p.authors | md }}. {{ p.title | md }}. <i>{{ p.venue | md }}</i>.</li>
+{% endfor %}{% endfor %}
+</ul>
+<p class="meta">Full list with links: <a href="{{ root }}publications.html">Publications</a>.</p>
+
+<h2>Projects</h2>
+<ul class="plain">
+{% for p in projects.projects %}
+  <li><a href="{{ root }}projects.html#{{ p.slug }}">{{ p.title }}</a> — {{ p.status | md }}</li>
+{% endfor %}
+</ul>
+
+<h2>Computational skills</h2>
+<dl class="fields">
+{% for s in cv.computational %}<dt>{{ s.group }}</dt><dd>{{ s["items"] | md }}</dd>{% endfor %}
+</dl>
+
+<h2>Experimental skills</h2>
+<dl class="fields">
+{% for s in cv.experimental %}<dt>{{ s.group }}</dt><dd>{{ s["items"] | md }}</dd>{% endfor %}
+</dl>
+
+<h2>Awards and scholarships</h2>
+{{ entries(cv.awards) }}
+
+<h2>Teaching and outreach</h2>
+{{ entries(cv.teaching) }}
+
+<h2>Languages</h2>
+<p>{{ cv.languages | md }}</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:{{ site.email }}">{{ site.email }}</a>{% if site.orcid %} · ORCID <a href="https://orcid.org/{{ site.orcid }}">{{ site.orcid }}</a>{% endif %}</p>
+{% endblock %}

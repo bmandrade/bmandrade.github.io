@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} · {{ site.short_name }}{% endblock %}
+{% block main %}
+<p class="crumb"><a href="{{ root }}notes.html">Notes</a> / {{ note.category }}</p>
+<h1>{{ note.title }}</h1>
+<p class="meta">{{ note.date | date }}{% if note.updated %} · updated {{ note.updated }}{% endif %}{% if note.status == "draft" %} · <span class="status">draft</span>{% endif %}</p>
+<article>
+{{ note.body | mdblock }}
+</article>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Notes · {{ site.short_name }}{% endblock %}
+{% block main %}
+<h1>Notes</h1>
+<p class="lede">{{ site.notes_intro | md }}</p>
+
+{% for cat in categories %}
+{% set in_cat = notes | selectattr("category", "equalto", cat) | list %}
+<h2>{{ cat }}</h2>
+{% if in_cat %}
+<ul class="index">
+{% for n in in_cat %}
+  <li><span class="when">{{ n.date | date("%b %Y") }}</span> <a href="{{ root }}notes/{{ n.slug }}.html">{{ n.title }}</a>{% if n.status == "draft" %} <span class="status">draft</span>{% endif %}
+  {% if n.summary %}<br><span class="summary">{{ n.summary | md }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}
+{% endfor %}
+{% endblock %}

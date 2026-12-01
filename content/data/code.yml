@@ -1,0 +1,28 @@
+# Groups of repositories. Each repo: name, url, description, tech (list).
+# An empty group shows "Nothing here yet."
+
+intro: "An index of what I've written, grouped by purpose."
+
+groups:
+  - name: Research
+    repos:
+      - name: "[[TODO: repo name]]"
+        url: ""
+        description: "Workflow for the H₂–calcite simulations: structure setup, MACE + LAMMPS runs, analysis. [[TODO: confirm, or delete if not public]]"
+        tech: [Python, ASE, LAMMPS, MACE]
+
+  - name: Physics / Simulation
+    repos: []
+
+  - name: Educational tools
+    repos:
+      - name: "[[TODO: repo name]]"
+        url: ""
+        description: "Band structures, DOS, tight-binding models and phonons. [[TODO: one line per tool]]"
+        tech: [Python, NumPy, Matplotlib]
+
+  - name: Visualization
+    repos: []
+
+  - name: Utilities
+    repos: []

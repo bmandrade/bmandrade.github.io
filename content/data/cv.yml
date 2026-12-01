@@ -1,0 +1,44 @@
+# Web CV. Publications and projects are pulled in automatically from their own files.
+# Entries: when, what, where, detail (all optional except what).
+
+education:
+  - when: "[[TODO: 20xx]] – present"
+    what: "M.Sc. Materials Physics and Nanoscience"
+    where: "University of Bologna, Italy"
+    detail: "Thesis: [[TODO: title, supervisor]]"
+  - when: "[[TODO: years]]"
+    what: "[[TODO: degree, e.g. B.S. Physics]]"
+    where: "Mapúa University, Manila, Philippines"
+    detail: "[[TODO: thesis / honours, if any]]"
+
+research:
+  - when: "[[TODO: dates]]"
+    what: "H₂–calcite molecular dynamics with machine-learning potentials"
+    where: "[[TODO: group, institution, supervisor]]"
+    detail: "MACE, LAMMPS, ASE, Quantum ESPRESSO, OVITO."
+  - when: "2024 – 2025"
+    what: "Density of states and degeneracy pressure in confined Fermi gases"
+    where: "Department of Physics, Mapúa University, with Rayda P. Gammag"
+    detail: "Analytical work; preprint arXiv:2410.24180."
+
+computational:
+  - group: Used in research
+    items: "Python (NumPy, Matplotlib), ASE, LAMMPS, MACE, Quantum ESPRESSO, OVITO. [[TODO: confirm; add e.g. Linux, Git, SLURM]]"
+  - group: Learning
+    items: "[[TODO]]"
+
+experimental:
+  - group: Experience
+    items: "[[TODO: be specific, e.g. teaching labs, a characterisation course. 'None yet beyond coursework' is a fine answer]]"
+  - group: Learning
+    items: "[[TODO]]"
+
+awards:
+  - when: "[[TODO]]"
+    what: "[[TODO: scholarships, grants, prizes, or delete this entry]]"
+
+teaching:
+  - when: "[[TODO]]"
+    what: "[[TODO: tutoring, TA work, outreach, or delete this entry]]"
+
+languages: "[[TODO: e.g. English (C2), Italian (B1)]]"

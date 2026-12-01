@@ -1,0 +1,32 @@
+# Three sections. Move an entry between them as its status changes.
+# Each item: title, authors, venue, description, links (any of Paper, DOI, arXiv, PDF, Code, Data).
+# Only list links that exist. Bold your own name with **...**.
+
+intro: "Grouped by status, so it's clear what has been peer reviewed and what hasn't."
+
+sections:
+
+  - title: Published
+    explain: Peer-reviewed and in print.
+    items: []
+
+  - title: Preprints
+    explain: Publicly available, not (yet) peer-reviewed.
+    items:
+      - title: "Confined density of states, quantum concentration, and electron degeneracy pressure in low-dimensional systems"
+        authors: "**Benedick M. Andrade**, Rayda P. Gammag"
+        venue: "arXiv:2410.24180 [cond-mat.quant-gas], 2024; revised 2025"
+        description: "Derives the confined density of states of a quasi-$d$-dimensional Fermi gas and links carrier enhancement under confinement to degeneracy pressure."
+        links:
+          arXiv: "https://arxiv.org/abs/2410.24180"
+          PDF: "https://arxiv.org/pdf/2410.24180"
+          DOI: "https://doi.org/10.48550/arXiv.2410.24180"
+
+  - title: Manuscripts and work in progress
+    explain: In preparation. Not yet public.
+    items: []
+    # Example to copy:
+    # - title: "Working title"
+    #   authors: "**Benedick M. Andrade**, ..."
+    #   venue: "In preparation"
+    #   description: "One sentence."

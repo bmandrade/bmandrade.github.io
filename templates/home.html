@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+<h1 class="home-name">{{ site.name }}</h1>
+<p class="fields">{{ site.tagline }}</p>
+
+{{ body | mdblock }}
+
+<p class="links">
+{% for item in site.nav %}<a href="{{ root }}{{ item.href }}">{{ item.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+</p>
+
+<h2>Currently</h2>
+<ul class="plain">
+{% for c in site.currently %}
+  <li>{{ c | md }}</li>
+{% endfor %}
+</ul>
+
+{% if notes %}
+<h2>Recent notes</h2>
+<ul class="index">
+{% for n in notes[:4] %}
+  <li><span class="when">{{ n.date | date("%b %Y") }}</span> <a href="{{ root }}notes/{{ n.slug }}.html">{{ n.title }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

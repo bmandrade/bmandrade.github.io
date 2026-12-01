@@ -1,0 +1,71 @@
+# One entry per project. Fields:
+#   slug, title, dates, status, summary, question, methods (list), results,
+#   my_role (optional), links (list of {label, url} or {label, placeholder}),
+#   figures (list of {src: img/file.png, caption}), notes (list of note slugs)
+# Put figures in static/img/.
+
+intro: "Ongoing and finished work, newest first. Each entry says what the question was, how I approached it, and where it stands."
+
+projects:
+
+  - slug: h2-calcite
+    title: "H₂–calcite molecular dynamics under extreme conditions"
+    dates: "[[TODO: start date]] – present"
+    status: "ongoing"
+    summary: >-
+      Simulations of molecular hydrogen interacting with calcium carbonate (calcite)
+      at high pressure and temperature, using a machine-learning interatomic potential
+      so that the dynamics can run far longer than direct DFT would allow.
+    question: >-
+      How does H₂ behave at calcite surfaces under extreme conditions (adsorption,
+      diffusion, reaction), and can a MACE potential reproduce DFT-level energetics
+      across that range? [[TODO: sharpen into the precise question you are asking]]
+    methods: [MACE, LAMMPS, ASE, OVITO, Quantum ESPRESSO, molecular dynamics, machine-learning interatomic potentials]
+    results: "[[TODO: current findings, or 'in progress' with what is being tested]]"
+    my_role: "[[TODO: what you did vs. the group, e.g. built the structures, ran the MD, validated the potential against DFT; plus supervisor and institution]]"
+    links:
+      - {label: Code, placeholder: "[[TODO: repository link, if public]]"}
+    figures: []
+    notes: [md-sanity-checks, slurm-basics]
+
+  - slug: confined-dos
+    title: "Confined density of states, quantum concentration and degeneracy pressure"
+    dates: "Oct 2024 – Jul 2025"
+    status: "preprint on arXiv"
+    summary: >-
+      An analytical treatment of an ideal Fermi gas confined to quasi-$d$-dimensional
+      geometries, written with Rayda P. Gammag (Mapúa University).
+    question: >-
+      Bulk density-of-states formulas are often carried over to confined nanomaterials
+      by inserting an $L^{3-d}$ factor by hand. Where does that factor actually come
+      from, and what does confinement do to carrier concentration and thermodynamics?
+    methods: [Fermi gas model, statistical mechanics, analytical derivation]
+    results: >-
+      The $L^{3-d}$ factor follows naturally from a consistent quantum-mechanical
+      treatment of quasi-dimensional systems. The quantum concentration $n_Q$ serves as a
+      statistical threshold for confinement effects, and the electron degeneracy pressure,
+      scaling as $n^{(d+2)/d}$, gives a thermodynamic explanation for carrier enhancement
+      under confinement.
+    links:
+      - {label: arXiv, url: "https://arxiv.org/abs/2410.24180"}
+      - {label: PDF, url: "https://arxiv.org/pdf/2410.24180"}
+      - {label: Code, placeholder: "[[TODO: link if any]]"}
+    figures: []
+    notes: [dos-in-d-dimensions]
+
+  - slug: electronic-structure-tools
+    title: "Tight-binding and electronic-structure tools"
+    dates: "[[TODO: dates]]"
+    status: "ongoing collection"
+    summary: >-
+      Small codes for computing and visualising band structures, densities of states,
+      tight-binding models and phonon dispersions. Partly for my own understanding and
+      partly for teaching.
+    question: "What is the minimal code that makes each of these textbook objects concrete and checkable?"
+    methods: [Python, NumPy, Matplotlib, tight binding, "[[TODO: anything else you used]]"]
+    results: "[[TODO: list the tools that exist, one line each, and link the repos]]"
+    links:
+      - {label: Code, placeholder: "[[TODO: GitHub repository links]]"}
+    figures:
+      - {src: img/graphene-bands.png, caption: "Nearest-neighbour tight-binding bands of graphene along Γ–K–M–Γ, with the density of states (from the tutorial note)."}
+    notes: [graphene-tight-binding, dos-in-d-dimensions]
