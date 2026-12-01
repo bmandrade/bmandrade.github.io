@@ -24,11 +24,9 @@ nav:
 
 # The "Currently" list on the home page. Keep it to five lines or fewer.
 currently:
-  - "M.Sc. in Materials Physics and Nanoscience, University of Bologna. Thesis: [[TODO: thesis topic and supervisor]]"
+  - "M.Sc. in Materials Physics and Nanoscience, University of Bologna. Thesis: Interaction of H\textsubscript{2} with calcium carbonate in extreme conditions: a machine learning
+        molecular dynamics study}. Advisors: Prof.\ M.~Clelia Righi and Alberto Pacini."
   - "Molecular dynamics of H₂ on calcite at high pressure and temperature, using MACE machine-learning potentials in LAMMPS. ([project](projects.html#h2-calcite))"
-  - "Preprint on the density of states of confined Fermi gases: [arXiv:2410.24180](https://arxiv.org/abs/2410.24180). [[TODO: current status, e.g. submitted to …]]"
-  - "Applying for PhD positions in materials physics, ideally with an experimental component. [[TODO: start year / regions]]"
-  - "Learning: [[TODO: the experimental techniques you are actually picking up, e.g. a lab course in Raman or AFM]]"
 
 notes_intro: >-
   Things I've worked out, looked up more than once, or wanted explained better.
