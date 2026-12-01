@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Research</h1>
+<p class="lede">{{ research.intro | md }}</p>
+
+<nav class="toc" aria-label="Themes">
+<ol>
+{% for th in research.themes %}<li><a href="#{{ th.id }}">{{ th.title }}</a></li>{% endfor %}
+<li><a href="#learning">Currently learning</a></li>
+</ol>
+</nav>
+
+{% set labels = [("done", "Done"), ("ongoing", "Ongoing"), ("learning", "Learning"), ("interested", "Interested in")] %}
+{% for th in research.themes %}
+<section class="theme" id="{{ th.id }}">
+  <h2>{{ th.title }}</h2>
+  <p class="meta">{{ th.keywords }}</p>
+  <p class="question">{{ th.question | md }}</p>
+  {{ th.summary | mdblock }}
+  {% if th.record %}
+  <dl class="fields record">
+  {% for key, label in labels if th.record[key] %}
+    <dt>{{ label }}</dt><dd>{{ th.record[key] | md }}</dd>
+  {% endfor %}
+  </dl>
+  {% endif %}
+</section>
+{% endfor %}
+
+<section class="theme" id="learning">
+  <h2>Currently learning</h2>
+  <p>{{ site.learning.intro | md }}</p>
+  <dl class="fields record">
+  {% for g in site.learning.groups %}
+    <dt>{{ g.name }}</dt>
+    <dd>{{ g["items"] | join(", ") }}.<br><span class="meta">{{ g.note | md }}</span></dd>
+  {% endfor %}
+  </dl>
+</section>
+{% endblock %}

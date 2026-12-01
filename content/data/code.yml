@@ -1,28 +1,47 @@
-# Groups of repositories. Each repo: name, url, description, tech (list).
-# An empty group shows "Nothing here yet."
+# Code index. Each repo: name, url, description, tech (list), project (optional slug).
+# An empty group shows "Nothing here yet." Only list repositories that exist.
 
-intro: "An index of what I've written, grouped by purpose."
+intro: >-
+  Computational tools and scientific code I have actually written, grouped by purpose.
+  Small, single-purpose, and meant to be read.
 
 groups:
   - name: Research
-    repos:
-      - name: "[[TODO: repo name]]"
-        url: ""
-        description: "Workflow for the H₂–calcite simulations: structure setup, MACE + LAMMPS runs, analysis. [[TODO: confirm, or delete if not public]]"
-        tech: [Python, ASE, LAMMPS, MACE]
+    blurb: "Code behind research projects."
+    repos: []
+    # e.g. the H₂–calcite workflow, once (if) it's public:
+    # - name: h2-calcite-md
+    #   url: https://github.com/bmandrade/...
+    #   description: "Structure setup, MACE + LAMMPS runs, analysis."
+    #   tech: [Python, ASE, LAMMPS, MACE]
+    #   project: h2-calcite
 
-  - name: Physics / Simulation
+  - name: Simulation
+    blurb: "Simulation workflows and setups."
     repos: []
 
-  - name: Educational tools
+  - name: Physics tools
+    blurb: "Small programs that compute one physical thing properly."
     repos:
-      - name: "[[TODO: repo name]]"
-        url: ""
-        description: "Band structures, DOS, tight-binding models and phonons. [[TODO: one line per tool]]"
-        tech: [Python, NumPy, Matplotlib]
+      - name: quantum-dos-explorer
+        url: https://github.com/bmandrade/quantum-dos-explorer
+        description: "Explore how quantum confinement changes the density of states of a rectangular quantum box."
+        tech: [Python]
+        project: confined-dos
+      - name: thermoelectric-explorer
+        url: https://github.com/bmandrade/thermoelectric-explorer
+        description: "[[TODO: one-line description]]"
+        tech: [Python]
 
   - name: Visualization
+    blurb: ""
     repos: []
 
-  - name: Utilities
-    repos: []
+  - name: Educational
+    blurb: "Code written to explain something."
+    repos:
+      - name: "[[TODO: tight-binding / band-structure repos, if public]]"
+        url: ""
+        description: "[[TODO]]"
+        tech: [Python, NumPy]
+        project: electronic-structure-tools

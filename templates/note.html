@@ -1,10 +1,42 @@
 {% extends "base.html" %}
-{% block title %}{{ note.title }} · {{ site.short_name }}{% endblock %}
+{% from "_macros.html" import tag_links %}
+{% block head %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "Article", "headline": note.title,
+    "author": {"@type": "Person", "name": site.name, "url": site.base_url ~ "/"},
+    "datePublished": note.date.isoformat() if note.date else none,
+    "dateModified": (note.updated or note.date).isoformat() if note.date else none,
+    "keywords": note.tags | join(", "), "url": meta.canonical} | tojson }}
+</script>
+{% endblock %}
 {% block main %}
-<p class="crumb"><a href="{{ root }}notes.html">Notes</a> / {{ note.category }}</p>
+<article class="note">
+<p class="crumb"><a href="{{ root }}notes.html">Notes</a> / <a href="{{ root }}notes.html#{{ note.category | slug }}">{{ note.category }}</a></p>
 <h1>{{ note.title }}</h1>
-<p class="meta">{{ note.date | date }}{% if note.updated %} · updated {{ note.updated }}{% endif %}{% if note.status == "draft" %} · <span class="status">draft</span>{% endif %}</p>
-<article>
-{{ note.body | mdblock }}
+<p class="meta">
+  <time datetime="{{ note.date }}">{{ note.date | date }}</time>{% if note.updated %} · updated {{ note.updated | date }}{% endif %}
+  · {{ note.minutes }} min read{% if note.status == "draft" %} · <span class="status">draft</span>{% endif %}
+  {% if note.tags %}<br>{{ tag_links(note.tags, root) }}{% endif %}
+</p>
+
+{% if toc %}
+<nav class="toc" aria-label="Contents">
+<ol>{% for id, name in toc %}<li><a href="#{{ id }}">{{ name | safe }}</a></li>{% endfor %}</ol>
+</nav>
+{% endif %}
+
+<div class="prose">
+{{ body_html }}
+</div>
 </article>
+
+{% if related or note.projects %}
+<aside class="related" aria-labelledby="h-related">
+<h2 id="h-related">Related</h2>
+<ul class="plain">
+{% for p in note.projects %}<li>Project: <a href="{{ root }}projects.html#{{ p.slug }}">{{ p.title | md }}</a></li>{% endfor %}
+{% for r in related %}<li><a href="{{ root }}{{ r.url }}">{{ r.title }}</a> <span class="meta">· {{ r.category }}</span></li>{% endfor %}
+</ul>
+</aside>
+{% endif %}
 {% endblock %}

@@ -1,21 +1,39 @@
 {% extends "base.html" %}
-{% block title %}Notes · {{ site.short_name }}{% endblock %}
+{% from "_macros.html" import note_line %}
 {% block main %}
 <h1>Notes</h1>
 <p class="lede">{{ site.notes_intro | md }}</p>
 
-{% for cat in categories %}
-{% set in_cat = notes | selectattr("category", "equalto", cat) | list %}
-<h2>{{ cat }}</h2>
+<form class="search-inline" action="{{ root }}search.html" method="get" role="search">
+  <label for="q">Search notes, projects and resources</label>
+  <input id="q" name="q" type="search" placeholder="e.g. phonons, LAMMPS, density of states">
+  <button type="submit">Search</button>
+</form>
+
+<nav class="toc-inline" aria-label="Categories">
+{% for c in categories %}<a href="#{{ c.name | slug }}">{{ c.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+ · <a href="{{ root }}tags.html">By tag</a> · <a href="{{ root }}feed.xml">RSS</a>
+</nav>
+
+{% for c in categories %}
+{% set in_cat = notes | selectattr("category", "equalto", c.name) | list %}
+<section id="{{ c.name | slug }}">
+<h2>{{ c.name }}</h2>
+{% if c.blurb %}<p class="meta">{{ c.blurb | md }}</p>{% endif %}
 {% if in_cat %}
-<ul class="index">
-{% for n in in_cat %}
-  <li><span class="when">{{ n.date | date("%b %Y") }}</span> <a href="{{ root }}notes/{{ n.slug }}.html">{{ n.title }}</a>{% if n.status == "draft" %} <span class="status">draft</span>{% endif %}
-  {% if n.summary %}<br><span class="summary">{{ n.summary | md }}</span>{% endif %}</li>
-{% endfor %}
+<ul class="notes">
+{% for n in in_cat %}{{ note_line(n, root) }}{% endfor %}
 </ul>
 {% else %}
 <p class="empty">Nothing here yet.</p>
 {% endif %}
+</section>
 {% endfor %}
+
+<section>
+<h2>Topics</h2>
+<p class="tagcloud">
+{% for t in tags %}<a href="{{ root }}tags.html#{{ t.slug }}">{{ t.name }}</a><span class="count">{{ tag_counts[t.slug] }}</span>{% if not loop.last %} · {% endif %}{% endfor %}
+</p>
+</section>
 {% endblock %}

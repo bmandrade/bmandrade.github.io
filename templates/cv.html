@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}CV · {{ site.short_name }}{% endblock %}
 {% block main %}
 <h1>Curriculum vitae</h1>
+<p class="lede">The short, formal version. The <a href="{{ root }}research.html">research</a>, <a href="{{ root }}projects.html">projects</a> and <a href="{{ root }}notes.html">notes</a> say more.</p>
 <p class="meta">
 {% if site.cv_pdf_exists %}<a href="{{ root }}files/cv.pdf">Download PDF</a>{% else %}<span class="todo">put your PDF at static/files/cv.pdf and the download link appears here</span>{% endif %}
 </p>
@@ -28,7 +28,7 @@
   <li>{{ p.authors | md }}. {{ p.title | md }}. <i>{{ p.venue | md }}</i>.</li>
 {% endfor %}{% endfor %}
 </ul>
-<p class="meta">Full list with links: <a href="{{ root }}publications.html">Publications</a>.</p>
+<p class="meta">With links: <a href="{{ root }}papers.html">Papers</a>.</p>
 
 <h2>Projects</h2>
 <ul class="plain">

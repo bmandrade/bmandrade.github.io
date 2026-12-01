@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Search</h1>
+<form class="search-inline" action="search.html" method="get" role="search">
+  <label for="q">Search notes, projects, papers and resources</label>
+  <input id="q" name="q" type="search" autocomplete="off" autofocus>
+  <button type="submit">Search</button>
+</form>
+<p id="status" class="meta" aria-live="polite"></p>
+<ol id="results" class="results"></ol>
+<noscript><p class="empty">Search needs JavaScript. Everything is also listed on <a href="notes.html">Notes</a>, <a href="tags.html">Tags</a> and <a href="resources.html">Resources</a>.</p></noscript>
+
+<script>
+{
+  // Tiny static search: fetch the index built by build.py and match every word.
+  const q = document.getElementById("q"), out = document.getElementById("results"),
+        status = document.getElementById("status");
+  let index = null;
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function run() {
+    const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    out.innerHTML = "";
+    if (!terms.length || !index) { status.textContent = ""; return; }
+    const hits = index.map(d => {
+      const t = d.t.toLowerCase(), x = d.x.toLowerCase();
+      if (!terms.every(w => t.includes(w) || x.includes(w))) return null;
+      return [terms.reduce((s, w) => s + (t.includes(w) ? 5 : 0) + (x.split(w).length - 1), 0), d];
+    }).filter(Boolean).sort((a, b) => b[0] - a[0]);
+    status.textContent = hits.length ? `${hits.length} result${hits.length > 1 ? "s" : ""}` : "No results.";
+    out.innerHTML = hits.slice(0, 50).map(([, d]) =>
+      `<li><a href="${esc(d.u)}">${esc(d.t)}</a> <span class="meta">· ${esc(d.k)}</span></li>`).join("");
+  }
+  fetch("search-index.json").then(r => r.json()).then(d => {
+    index = d;
+    q.value = new URLSearchParams(location.search).get("q") || "";
+    run();
+  }).catch(() => { status.textContent = "Search index could not be loaded."; });
+  q.addEventListener("input", run);
+}
+</script>
+{% endblock %}

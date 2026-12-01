@@ -2,6 +2,7 @@
 title: "Checks to run before trusting an MD run with a machine-learning potential"
 date: 2026-12-01
 category: Computational Materials
+tags: [molecular dynamics, machine-learning potentials, MACE, LAMMPS, DFT]
 status: draft
 summary: "A short checklist for molecular dynamics with MLIPs (MACE in LAMMPS in my case): integration, equilibration, and whether the potential is still inside its training data."
 ---

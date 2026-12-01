@@ -2,6 +2,8 @@
 title: "Graphene band structure from tight binding, in thirty lines"
 date: 2026-12-01
 category: Tutorials
+tags: [tight binding, graphene, 2D materials, electronic structure, Python]
+related: [dos-in-d-dimensions]
 status: draft
 summary: "Nearest-neighbour tight binding for the honeycomb lattice: Dirac cones at K, van Hove peaks at ±t, and a numerical density of states."
 ---

@@ -1,53 +1,78 @@
 # Personal website — Benedick Andrade
 
-A personal research site: plain HTML and CSS, built by one short Python script from text files.
-No JavaScript, except KaTeX (bundled locally), which loads only on pages that contain math.
+A personal research site: plain HTML and CSS, built by one Python script (`build.py`) from
+Markdown and YAML. There's no JavaScript, except bundled KaTeX on pages with maths and a few
+lines on the search page. Deployed to GitHub Pages by GitHub Actions.
 
-## Editing
+```
+content/      everything you write         (Markdown + YAML)
+templates/    page layouts                 (Jinja2 HTML; rarely touched)
+static/       CSS, fonts, KaTeX, images    (copied as-is)
+build.py      content + templates -> _site/
+```
 
-All content is in `content/`. You should rarely need to touch `templates/` or `static/style.css`.
+## Where things live
 
 | What | File |
 |---|---|
-| Name, email, ORCID, GitHub, nav, home-page "Currently" list | `content/site.yml` |
-| Home intro, Research, About, Contact | `content/pages/*.md` |
+| Name, links, navigation, home-page **Currently**, **Currently learning**, note categories | `content/site.yml` |
+| Home intro, About, Contact | `content/pages/*.md` |
+| Research themes | `content/data/research.yml` |
 | Projects | `content/data/projects.yml` |
-| Publications (Published / Preprints / In progress) | `content/data/publications.yml` |
-| Reading list | `content/data/reading.yml` |
+| Papers (Published / Preprints / In progress) | `content/data/publications.yml` |
+| Resources | `content/data/resources.yml` |
 | Code index | `content/data/code.yml` |
-| CV | `content/data/cv.yml` (publications and projects are pulled in automatically) |
-| PDF CV | drop it at `static/files/cv.pdf`; the download link appears by itself |
-| Figures | `static/img/` |
+| CV | `content/data/cv.yml` (papers and projects are pulled in automatically) |
+| PDF CV | `static/files/cv.pdf`; the download link appears by itself |
+| Notes | `content/notes/*.md`, one file per note |
+| Images | `static/img/` |
 
-**Placeholders.** Anything written as `[[TODO: …]]` shows up on the site as a yellow
-"to fill in" marker, and `python build.py` lists every one that's left. Search the repo for `[[TODO` to find them.
+**Placeholders.** Write `[[TODO: …]]` anywhere. It shows as a yellow "to fill in" marker, and
+`python build.py` lists every one that's left.
 
-**Math.** `$…$` inline and `$$…$$` display, anywhere: notes, pages and YAML fields.
+**Maths.** `$…$` inline and `$$…$$` display, anywhere: notes, pages and YAML fields.
 
-## Adding a note
+**Tags.** Notes (`tags:` in front matter), resources and projects (`tags:` lists) share one tag
+space. `tags.html` gathers everything per topic, and related notes are picked by shared tags.
 
-1. Copy `content/notes/_template.md` to `content/notes/my-note.md` (the filename becomes the URL).
-2. Fill in the front matter (`title`, `date`, `category`, `summary`) and write Markdown.
-3. Rebuild. The note appears on the Notes index under its category, and on the home page if it's recent.
+## Common tasks
 
-The categories are Physics, Computational Materials, Research Notes, PhD / Research and Tutorials.
-A new category name in front matter is added automatically.
-Files starting with `_`, or with `hidden: true`, are not published.
+**Add a note.** Copy `content/notes/_template.md` to `content/notes/my-topic.md` (the filename
+becomes the URL). Set `title`, `date`, `category`, `summary` and `tags`, write Markdown, and
+rebuild. It appears under its category, on the home page, in tags, search and the RSS feed.
+Remove `status: draft` when you're happy with it. Files starting with `_`, or with
+`hidden: true`, are not published.
 
-The four notes included are **starter drafts**. Check the physics, rewrite them in your own voice,
-or delete them. The same goes for the short descriptions in the reading list.
+**Add a paper.** Add an entry under the right section in `content/data/publications.yml`:
+title, authors (your name in `**bold**`), venue, year, a one-line description, and only the links
+that exist. When a preprint is published, move it from *Preprints* to *Published* and add the DOI.
 
-## Building locally
+**Add a project.** Add an entry at the top of `content/data/projects.yml`. Copy an existing one;
+the fields are explained at the top of the file. Set `featured: true` to show it on the home page.
+
+**Add a resource.** Add an item to a category in `content/data/resources.yml`. The `note` should
+answer: why would I send someone here?
+
+**Update the CV.** Edit `content/data/cv.yml`, and replace `static/files/cv.pdf`.
+
+**Change what's current.** `currently:` and `learning:` in `content/site.yml`.
+
+## Build and preview
 
 ```bash
 pip install -r requirements.txt
-python build.py --serve      # http://localhost:8000
+python build.py --serve      # http://localhost:8000, Ctrl-C to stop
 ```
 
-## Publishing on GitHub Pages
+## Deploy
 
-1. Create a repository named `<your-username>.github.io` (or any name, for a `/<name>/` sub-path; links are relative so both work).
-2. Push this folder to `main`.
-3. In the repository: Settings → Pages → Source: **GitHub Actions**.
+Push to `main`. GitHub Actions runs `build.py` and publishes `_site/`
+(`.github/workflows/deploy.yml`). One-time setup: repository **Settings → Pages → Source:
+GitHub Actions**.
 
-Each push rebuilds and redeploys the site (`.github/workflows/deploy.yml`).
+The build also writes `feed.xml` (RSS for notes), `sitemap.xml`, `robots.txt` and
+`search-index.json`, plus canonical links, OpenGraph and Twitter tags, and schema.org metadata.
+Old addresses (`publications.html`, `reading.html`) forward to the new pages.
+
+Fonts: Source Serif 4, Source Sans 3 and Source Code Pro, self-hosted under the SIL Open Font
+License. KaTeX is MIT-licensed.

@@ -1,24 +1,26 @@
 {% extends "base.html" %}
-{% block title %}Code · {{ site.short_name }}{% endblock %}
 {% block main %}
 <h1>Code</h1>
 <p class="lede">{{ code.intro | md }}
-{% if site.github %}Everything public is on <a href="https://github.com/{{ site.github }}">github.com/{{ site.github }}</a>.{% else %}<span class="todo">add your GitHub username to content/site.yml</span>{% endif %}</p>
+{% if site.github %}All of it is on <a href="https://github.com/{{ site.github }}">github.com/{{ site.github }}</a>.{% endif %}</p>
 
 {% for g in code.groups %}
+<section>
 <h2>{{ g.name }}</h2>
+{% if g.blurb %}<p class="meta">{{ g.blurb }}</p>{% endif %}
 {% if g.repos %}
 <ul class="repos">
 {% for r in g.repos %}
   <li>
     {% if r.url %}<a class="rname" href="{{ r.url }}">{{ r.name }}</a>{% else %}<span class="rname">{{ r.name | md }}</span>{% endif %}
-    — {{ r.description | md }}
-    {% if r.tech %}<br><span class="meta">{{ r.tech | join(" · ") }}</span>{% endif %}
+    <span class="why">{{ r.description | md }}</span>
+    <span class="meta">{{ (r.tech or []) | join(" · ") }}{% if r.project %} · <a href="{{ root }}projects.html#{{ r.project }}">project</a>{% endif %}</span>
   </li>
 {% endfor %}
 </ul>
 {% else %}
 <p class="empty">Nothing here yet.</p>
 {% endif %}
+</section>
 {% endfor %}
 {% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tag_links %}
+{% block main %}
+<h1>{{ resources.title }}</h1>
+<div class="lede">{{ resources.intro | mdblock }}</div>
+
+<nav class="toc-inline" aria-label="Categories">
+{% for c in resources.categories %}<a href="#{{ c.id }}">{{ c.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+</nav>
+
+{% for c in resources.categories %}
+<section id="{{ c.id }}">
+<h2>{{ c.name }}</h2>
+{% if c.blurb %}<p class="meta">{{ c.blurb | md }}</p>{% endif %}
+<ul class="resources">
+{% for i in c["items"] %}
+  <li>
+    {% if i.url %}<a class="rtitle" href="{{ i.url }}" target="_blank" rel="noopener">{{ i.title | md }}</a>{% else %}<span class="rtitle">{{ i.title | md }}</span>{% endif %}{% if i.by %} <span class="by">{{ i.by }}</span>{% endif %}
+    <span class="why">{{ i.note | md }}</span>
+    {% if i.tags %}<span class="meta">{{ tag_links(i.tags, root) }}</span>{% endif %}
+  </li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+{% endblock %}

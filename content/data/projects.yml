@@ -1,71 +1,99 @@
-# One entry per project. Fields:
-#   slug, title, dates, status, summary, question, methods (list), results,
-#   my_role (optional), links (list of {label, url} or {label, placeholder}),
-#   figures (list of {src: img/file.png, caption}), notes (list of note slugs)
-# Put figures in static/img/.
+# Projects, newest first. Fields:
+#   slug        short id, used in links (projects.html#slug)
+#   title, when ("2025 — ongoing"), status (one or two words)
+#   summary     one or two sentences
+#   question    what you were trying to find out
+#   approach    how you went about it, in prose
+#   methods     list of tools/methods (shown as tags)
+#   status_text where it stands now: results so far, or what's being tested
+#   my_role     optional: what you did, as distinct from collaborators
+#   links       list of {label, url}, or {label, placeholder} for links still to add
+#   notes       list of note slugs (files in content/notes/ without .md)
+#   tags        topics, shared with notes and resources (see tags.html)
+#   figures     list of {src: img/file.png, caption}; put images in static/img/
+#   featured    true to show on the home page (otherwise the first three are shown)
 
-intro: "Ongoing and finished work, newest first. Each entry says what the question was, how I approached it, and where it stands."
+intro: >-
+  Newest first. Each entry says what the question was, how I approached it, which methods
+  it used, and where it stands. Unfinished work is labelled as such.
 
 projects:
 
   - slug: h2-calcite
     title: "H₂–calcite molecular dynamics under extreme conditions"
-    dates: "[[TODO: start date]] – present"
-    status: "ongoing"
+    when: "[[TODO: year]] — ongoing"
+    status: ongoing
     summary: >-
-      Simulations of molecular hydrogen interacting with calcium carbonate (calcite)
-      at high pressure and temperature, using a machine-learning interatomic potential
-      so that the dynamics can run far longer than direct DFT would allow.
+      Molecular dynamics of molecular hydrogen interacting with calcium carbonate (calcite) at
+      high pressure and temperature, using a machine-learning interatomic potential so the
+      dynamics can run far longer than direct DFT would allow.
     question: >-
-      How does H₂ behave at calcite surfaces under extreme conditions (adsorption,
-      diffusion, reaction), and can a MACE potential reproduce DFT-level energetics
-      across that range? [[TODO: sharpen into the precise question you are asking]]
-    methods: [MACE, LAMMPS, ASE, OVITO, Quantum ESPRESSO, molecular dynamics, machine-learning interatomic potentials]
-    results: "[[TODO: current findings, or 'in progress' with what is being tested]]"
-    my_role: "[[TODO: what you did vs. the group, e.g. built the structures, ran the MD, validated the potential against DFT; plus supervisor and institution]]"
+      How does H₂ behave at calcite surfaces under extreme conditions (adsorption, diffusion,
+      reaction), and does a MACE potential reproduce DFT-level energetics across that range?
+      [[TODO: sharpen into the precise question you are asking]]
+    approach: >-
+      DFT reference calculations (Quantum ESPRESSO) underpin a MACE machine-learning potential.
+      Structures are built with ASE, molecular dynamics runs in LAMMPS, and trajectories are
+      analysed in OVITO. [[TODO: correct and add detail: system sizes, P–T range, how the
+      potential was trained or validated, what you did vs. the group]]
+    methods: [MACE, LAMMPS, ASE, OVITO, Quantum ESPRESSO, molecular dynamics]
+    status_text: "[[TODO: current findings, or what is being tested]]"
+    my_role: "[[TODO: your part, plus supervisor and institution]]"
     links:
       - {label: Code, placeholder: "[[TODO: repository link, if public]]"}
-    figures: []
     notes: [md-sanity-checks, slurm-basics]
+    tags: [molecular dynamics, machine-learning potentials, MACE, LAMMPS, high pressure]
+    featured: true
 
   - slug: confined-dos
     title: "Confined density of states, quantum concentration and degeneracy pressure"
-    dates: "Oct 2024 – Jul 2025"
-    status: "preprint on arXiv"
+    when: "2024 — 2025"
+    status: preprint
     summary: >-
       An analytical treatment of an ideal Fermi gas confined to quasi-$d$-dimensional
-      geometries, written with Rayda P. Gammag (Mapúa University).
+      geometries, with Rayda P. Gammag (Mapúa University).
     question: >-
-      Bulk density-of-states formulas are often carried over to confined nanomaterials
-      by inserting an $L^{3-d}$ factor by hand. Where does that factor actually come
-      from, and what does confinement do to carrier concentration and thermodynamics?
+      Bulk density-of-states formulas are often carried over to confined nanomaterials by
+      inserting an $L^{3-d}$ factor by hand. Where does that factor actually come from, and what
+      does confinement do to carrier concentration and thermodynamics?
+    approach: >-
+      Treat the confined directions quantum mechanically and the free directions as a Fermi gas,
+      derive the density of states for quasi-$d$-dimensional systems, then follow it through to
+      carrier concentration and pressure.
     methods: [Fermi gas model, statistical mechanics, analytical derivation]
-    results: >-
-      The $L^{3-d}$ factor follows naturally from a consistent quantum-mechanical
-      treatment of quasi-dimensional systems. The quantum concentration $n_Q$ serves as a
-      statistical threshold for confinement effects, and the electron degeneracy pressure,
-      scaling as $n^{(d+2)/d}$, gives a thermodynamic explanation for carrier enhancement
-      under confinement.
+    status_text: >-
+      Preprint on arXiv (v1 October 2024, revised July 2025). The $L^{3-d}$ factor follows from a
+      consistent quasi-dimensional treatment; the quantum concentration $n_Q$ serves as a
+      threshold for confinement effects; and electron degeneracy pressure, scaling as
+      $n^{(d+2)/d}$, gives a thermodynamic explanation for carrier enhancement under confinement.
+      [[TODO: journal submission status, if any]]
     links:
       - {label: arXiv, url: "https://arxiv.org/abs/2410.24180"}
       - {label: PDF, url: "https://arxiv.org/pdf/2410.24180"}
-      - {label: Code, placeholder: "[[TODO: link if any]]"}
-    figures: []
+      - {label: "Related code: quantum-dos-explorer", url: "https://github.com/bmandrade/quantum-dos-explorer"}
     notes: [dos-in-d-dimensions]
+    tags: [density of states, statistical mechanics, low-dimensional systems]
+    featured: true
 
   - slug: electronic-structure-tools
     title: "Tight-binding and electronic-structure tools"
-    dates: "[[TODO: dates]]"
-    status: "ongoing collection"
+    when: "[[TODO: year]] — ongoing"
+    status: ongoing
     summary: >-
-      Small codes for computing and visualising band structures, densities of states,
-      tight-binding models and phonon dispersions. Partly for my own understanding and
-      partly for teaching.
-    question: "What is the minimal code that makes each of these textbook objects concrete and checkable?"
-    methods: [Python, NumPy, Matplotlib, tight binding, "[[TODO: anything else you used]]"]
-    results: "[[TODO: list the tools that exist, one line each, and link the repos]]"
+      Small codes for computing and visualising band structures, densities of states and
+      tight-binding models, partly for my own understanding and partly for teaching.
+    question: What is the smallest code that makes each of these textbook objects concrete and checkable?
+    approach: >-
+      Write each model from scratch in NumPy, check it against analytic limits (band edges,
+      Dirac points, van Hove singularities) before trusting it, and keep the code short enough
+      to read in one sitting.
+    methods: [Python, NumPy, Matplotlib, tight binding]
+    status_text: "[[TODO: one line per tool that exists]]"
     links:
-      - {label: Code, placeholder: "[[TODO: GitHub repository links]]"}
+      - {label: quantum-dos-explorer, url: "https://github.com/bmandrade/quantum-dos-explorer"}
+      - {label: thermoelectric-explorer, url: "https://github.com/bmandrade/thermoelectric-explorer"}
     figures:
       - {src: img/graphene-bands.png, caption: "Nearest-neighbour tight-binding bands of graphene along Γ–K–M–Γ, with the density of states (from the tutorial note)."}
     notes: [graphene-tight-binding, dos-in-d-dimensions]
+    tags: [tight binding, electronic structure, density of states, Python]
+    featured: true

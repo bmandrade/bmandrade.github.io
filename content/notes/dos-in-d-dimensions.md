@@ -2,6 +2,8 @@
 title: "The density of states in d dimensions, in one formula"
 date: 2026-12-01
 category: Physics
+tags: [density of states, statistical mechanics, low-dimensional systems, Fermi gas]
+related: [graphene-tight-binding]
 status: draft
 summary: "One general formula for the free-electron DOS in any dimension. The 3D, 2D and 1D textbook results, the quantum concentration and degeneracy pressure all follow from it."
 ---
@@ -34,7 +36,11 @@ All three textbook results are cases of the boxed formula.
 
 **Non-degenerate carriers.** In the Boltzmann limit the carrier density is
 
-$$n = \int_0^\infty g_d(E)\, e^{-(E-\mu)/k_BT}\,dE = g_s\, n_Q\, e^{\mu/k_BT}, \qquad n_Q = \left(\frac{m k_B T}{2\pi\hbar^2}\right)^{d/2}.$$
+$$n = \int_0^\infty g_d(E)\, e^{-(E-\mu)/k_BT}\,dE = g_s\, n_Q\, e^{\mu/k_BT},$$
+
+where
+
+$$n_Q = \left(\frac{m k_B T}{2\pi\hbar^2}\right)^{d/2}.$$
 
 The Γ-function in $g_d$ cancels against the integral, so this result has the same form in every dimension. $n_Q = \lambda_T^{-d}$ is the **quantum concentration**: one particle per thermal de Broglie wavelength to the power $d$. The Boltzmann picture is valid while $n \ll n_Q$, and quantum statistics take over once $n$ becomes comparable to $n_Q$.
 

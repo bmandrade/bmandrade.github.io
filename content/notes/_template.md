@@ -2,7 +2,10 @@
 title: "Title of the note"
 date: 2026-01-01
 category: Physics        # Physics | Computational Materials | Research Notes | PhD / Research | Tutorials
+tags: [DFT, phonons]     # topics; shared with resources and projects, listed on tags.html
 status: draft            # draft, or leave out once you're happy with it
+# related: [other-note-slug]   # optional: force a link to a specific note
+# updated: 2026-02-01
 summary: "One sentence shown on the Notes index."
 # hidden: true           # uncomment to keep it off the site
 ---

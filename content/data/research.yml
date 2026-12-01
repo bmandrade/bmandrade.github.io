@@ -1,0 +1,107 @@
+# Research themes, organised by question.
+# Each theme can list, under `record`, what you have:
+#   done      – finished work (papers, completed projects)
+#   ongoing   – current projects
+#   learning  – methods you are picking up now
+#   interested – directions you'd like to pursue but haven't worked on
+# Only `done` and `ongoing` describe actual experience. Keep it that way.
+
+description: Research themes organised by question, with a plain account of what I've done, what I'm doing, and what I'd like to do.
+
+intro: >-
+  Organised by question rather than by position. Under each theme I say separately
+  what I've **done**, what's **ongoing**, what I'm **learning**, and what I'm
+  **interested in** but haven't worked on yet.
+
+themes:
+
+  - id: low-dimensional
+    title: Low-dimensional materials
+    keywords: graphene · van der Waals materials · moiré systems · 2D semiconductors
+    question: What changes when a material is only a few atoms thick?
+    summary: >-
+      When a material is thin compared with an electron's wavelength, its electrons can no
+      longer move freely in every direction. The density of states changes shape: it becomes
+      a staircase in a quantum well, has $1/\sqrt{E}$ peaks in a wire, and turns into discrete
+      levels in a dot. Much of the optical and transport behaviour of 2D semiconductors follows
+      from that change before any chemistry enters. Graphene, the transition-metal
+      dichalcogenides and van der Waals heterostructures are the cleanest places to see it, and
+      a small twist between two layers adds a moiré superlattice, a second length scale you can
+      set by hand.
+    record:
+      done: "An analytical treatment of the density of states, carrier concentration and degeneracy pressure of a Fermi gas confined to $d<3$ ([preprint](papers.html))."
+      learning: "Tight-binding band structures of honeycomb lattices ([note](notes/graphene-tight-binding.html)). [[TODO: anything else, e.g. DFT on monolayer TMDs]]"
+      interested: "Excitons and optical response in 2D semiconductors; moiré flat bands; how stacking order changes electronic structure."
+
+  - id: electronic
+    title: Electronic and optoelectronic materials
+    keywords: band structure · density of states · carrier statistics · transport · optical response
+    question: How much of what a material does with charge and light can be read off its band structure and density of states?
+    summary: >-
+      A surprising amount. Carrier concentration, the Seebeck coefficient, absorption edges and
+      the response to doping all depend on the density of states near the Fermi level. Sharp
+      features there, such as those produced by confinement, are one reason nanostructuring has
+      been proposed as a route to better thermoelectrics. I'm interested in where this
+      single-particle picture is enough, and where excitons, disorder or interactions take over.
+    record:
+      done: "Small codes for exploring how confinement reshapes the density of states ([quantum-dos-explorer](https://github.com/bmandrade/quantum-dos-explorer)) and for thermoelectric quantities ([thermoelectric-explorer](https://github.com/bmandrade/thermoelectric-explorer)). [[TODO: check the description of thermoelectric-explorer]]"
+      interested: "Optical response and excitons; charge transport in low-dimensional semiconductors."
+
+  - id: computational
+    title: Computational materials physics
+    keywords: DFT · tight binding · molecular dynamics · machine-learning potentials
+    question: When can a cheap model stand in for an expensive one, and how do you tell when it can't?
+    summary: >-
+      I think of computation as controlled approximation: it's worth running when you know what
+      each approximation throws away. My toolkit runs from first principles (DFT) through tight
+      binding to classical and machine-learned force fields. The interesting part is the joins:
+      a machine-learning potential is only as good as the DFT it was trained on and the
+      configurations it has seen, and molecular dynamics will happily explore configurations
+      it hasn't.
+    record:
+      ongoing: "Molecular dynamics with a MACE potential: structures built in ASE, simulations in LAMMPS, analysis in OVITO, reference calculations in Quantum ESPRESSO ([project](projects.html#h2-calcite))."
+      done: "Educational codes for band structures, densities of states and tight binding ([project](projects.html#electronic-structure-tools))."
+      learning: "[[TODO: e.g. fine-tuning MLIPs, phonons with Phonopy, workflow tools]]"
+      interested: "Reliability of machine-learning potentials away from their training data; electron–phonon coupling."
+
+  - id: extreme
+    title: Materials under extreme conditions
+    keywords: high pressure · high temperature · hydrogen · mineral interfaces
+    question: What does hydrogen do at a mineral surface when pressure and temperature are far from ambient?
+    summary: >-
+      Hydrogen at high pressure and temperature doesn't behave as it does at ambient conditions,
+      and neither do the surfaces it touches. I simulate H₂ interacting with calcite (CaCO₃) under
+      such conditions. Machine-learning interatomic potentials make this practical: close to DFT
+      accuracy at a cost low enough for long molecular dynamics.
+    record:
+      ongoing: "H₂–calcite molecular dynamics with MACE ([project](projects.html#h2-calcite)). [[TODO: one sentence on what you're finding or testing]]"
+
+  - id: quantum-nano
+    title: Quantum and nanoscale physics
+    keywords: quantum confinement · degenerate Fermi gases · quantum materials
+    question: At what point does confinement stop being a small correction and become the physics?
+    summary: >-
+      My preprint asks a narrow version of this question. It proposes the quantum concentration
+      $n_Q$, the density at which a classical gas becomes degenerate, as the threshold for
+      confinement effects, and links the enhanced carrier concentration under confinement to
+      electron degeneracy pressure, which scales as $n^{(d+2)/d}$. The broader version of the
+      question is quantum materials, where interactions and topology produce behaviour you can't
+      read off single-particle bands.
+    record:
+      done: "The confined-DOS preprint ([arXiv:2410.24180](https://arxiv.org/abs/2410.24180)); a general-$d$ derivation in the [notes](notes/dos-in-d-dimensions.html)."
+      interested: "Semiconductor nanostructures; quantum materials; experiments that probe confinement directly."
+
+  - id: experiment
+    title: Toward experiment
+    keywords: an honest account
+    question: What would it take to measure the things I've so far only calculated?
+    summary: >-
+      My background is theoretical and computational, and I'm deliberately moving toward
+      experimental materials physics. I'm not there yet. What I can say is why: the questions
+      above are ultimately about measurable things, and I want to be able to produce both the
+      calculation and the measurement, or at least to understand the measurement well enough to
+      argue with it.
+    record:
+      done: "[[TODO: be specific and modest: teaching labs, a characterisation course, a lab visit. 'Coursework only so far' is a fine answer]]"
+      learning: "See [Currently learning](#learning) below."
+      interested: "Fabrication and transfer of 2D materials, optical spectroscopy (Raman, photoluminescence), low-temperature transport. [[TODO: adjust]]"

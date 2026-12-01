@@ -3,31 +3,68 @@
 name: Benedick Martinez Andrade
 short_name: Benedick Andrade
 tagline: Physics · Materials Science · Nanoscience
-description: Personal research site of Benedick Andrade, materials physicist (low-dimensional systems, computational materials physics).
+description: >-
+  Benedick Andrade, materials physicist: low-dimensional materials, semiconductors,
+  computational materials physics, and notes, code and reading from ongoing research.
+base_url: https://bmandrade.github.io   # used for canonical links, the sitemap, RSS and link previews
 
 # Taken from the arXiv version of your preprint. Change if you prefer another address.
 email: benedick.andrade@studio.unibo.it
 orcid: 0009-0001-2331-2926
-github: ""            # your GitHub username, e.g. "bandrade" (no URL)
+github: bmandrade
 scholar: ""           # full Google Scholar profile URL, if you have one
+affiliation: University of Bologna
 
 nav:
-  - {id: research,     label: Research,     href: research.html}
-  - {id: projects,     label: Projects,     href: projects.html}
-  - {id: publications, label: Publications, href: publications.html}
-  - {id: notes,        label: Notes,        href: notes.html}
-  - {id: reading,      label: Reading,      href: reading.html}
-  - {id: code,         label: Code,         href: code.html}
-  - {id: cv,           label: CV,           href: cv.html}
-  - {id: about,        label: About,        href: about.html}
-  - {id: contact,      label: Contact,      href: contact.html}
+  - {id: research,  label: Research,  href: research.html}
+  - {id: projects,  label: Projects,  href: projects.html}
+  - {id: papers,    label: Papers,    href: papers.html}
+  - {id: notes,     label: Notes,     href: notes.html}
+  - {id: resources, label: Resources, href: resources.html}
+  - {id: code,      label: Code,      href: code.html}
+  - {id: cv,        label: CV,        href: cv.html}
 
-# The "Currently" list on the home page. Keep it to five lines or fewer.
+# Old addresses that should forward to new ones.
+redirects:
+  publications.html: papers.html
+  reading.html: resources.html
+
+# Home page: "Currently". Short, and meant to change.
 currently:
-  - "M.Sc. in Materials Physics and Nanoscience, University of Bologna. Thesis: Interaction of H\textsubscript{2} with calcium carbonate in extreme conditions: a machine learning
-        molecular dynamics study}. Advisors: Prof.\ M.~Clelia Righi and Alberto Pacini."
-  - "Molecular dynamics of H₂ on calcite at high pressure and temperature, using MACE machine-learning potentials in LAMMPS. ([project](projects.html#h2-calcite))"
+  - "M.Sc. in Materials Physics and Nanoscience, University of Bologna. Thesis: [[TODO: thesis topic and supervisor]]"
+  - "Molecular dynamics of H₂ on calcite at high pressure and temperature, with MACE machine-learning potentials in LAMMPS ([project](projects.html#h2-calcite))."
+  - "Preprint on the density of states of confined Fermi gases, [arXiv:2410.24180](https://arxiv.org/abs/2410.24180). [[TODO: current status, e.g. submitted to …]]"
+  - "Applying for PhD positions in materials physics with an experimental component. [[TODO: start year / regions]]"
+
+# "Currently learning". This shows direction, not qualifications.
+# Keep only what is true right now, and say how (reading, a course, hands-on).
+learning:
+  intro: "What I'm working toward, as distinct from what I already know how to do."
+  groups:
+    - name: Learning
+      note: "from reading so far, not yet hands-on [[TODO: adjust if any of this is hands-on, and remove items you aren't actually pursuing]]"
+      items: [experimental condensed-matter techniques, 2D material fabrication, van der Waals stacking, electron-beam lithography, low-temperature transport, nanoscale characterisation]
+    - name: Deepening
+      note: "methods I already use in research"
+      items: [density functional theory, molecular dynamics, machine-learning interatomic potentials, electronic structure]
+    - name: Building
+      note: "ongoing habits and tools"
+      items: [small scientific codes, visualisation tools, reproducible computational workflows]
+
+# Notes: categories in display order, with one line on what belongs in each.
+note_categories:
+  - name: Physics
+    blurb: "Derivations and explanations: quantum mechanics, condensed matter, semiconductors, statistical mechanics, phonons, electronic structure."
+  - name: Computational Materials
+    blurb: "Working knowledge of the tools: DFT and Quantum ESPRESSO, ASE, LAMMPS, MACE, molecular dynamics, machine-learning potentials, HPC and SLURM."
+  - name: Research Notes
+    blurb: "Things learned while actually doing research: a convergence problem, a strange simulation result, a comparison that turned out to matter."
+  - name: PhD / Research
+    blurb: "On choosing problems, choosing a PhD, computation versus experiment, and how research actually gets done."
+  - name: Tutorials
+    blurb: "Self-contained explanations with code, written to be useful to another student."
 
 notes_intro: >-
-  Things I've worked out, looked up more than once, or wanted explained better.
-  Some are drafts, and they say so. Corrections welcome by email.
+  A public notebook: things I've worked out, looked up more than once, or wished
+  someone had explained to me. Notes are grouped by category and tagged by topic.
+  Some are drafts, and they say so. Corrections are welcome by email.

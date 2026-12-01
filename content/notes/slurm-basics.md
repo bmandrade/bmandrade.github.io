@@ -2,6 +2,7 @@
 title: "SLURM: a job script template and the commands that matter"
 date: 2026-12-01
 category: Computational Materials
+tags: [HPC, SLURM, Quantum ESPRESSO, LAMMPS]
 status: draft
 summary: "A minimal sbatch script for MPI codes such as pw.x or LAMMPS, plus the handful of commands for checking, cancelling and accounting jobs."
 ---

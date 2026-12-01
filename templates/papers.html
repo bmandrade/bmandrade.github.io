@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Papers</h1>
+<p class="lede">{{ pubs.intro | md }}</p>
+
+{% for sec in pubs.sections %}
+<section>
+<h2>{{ sec.title }}</h2>
+<p class="meta">{{ sec.explain }}</p>
+{% if sec["items"] %}
+<ol class="pubs">
+{% for p in sec["items"] %}
+  <li>
+    <p class="ptitle">{{ p.title | md }}</p>
+    <p class="authors">{{ p.authors | md }}</p>
+    <p class="venue">{{ p.venue | md }}{% if p.year %}, {{ p.year }}{% endif %}</p>
+    {% if p.description %}<p>{{ p.description | md }}</p>{% endif %}
+    {% if p.links %}<p class="plinks">{% for k, v in p.links.items() %}<a href="{{ v }}">{{ k }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  </li>
+{% endfor %}
+</ol>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}
+</section>
+{% endfor %}
+{% endblock %}

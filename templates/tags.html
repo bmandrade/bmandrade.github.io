@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Tags</h1>
+<p class="lede">Notes, projects and resources, grouped by topic.</p>
+
+<nav class="toc-inline" aria-label="Tags">
+{% for t in tags %}<a href="#{{ t.slug }}">{{ t.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+</nav>
+
+{% for t in tags %}
+<section id="{{ t.slug }}" class="tag">
+<h2>{{ t.name }}</h2>
+<ul class="plain">
+{% for n in t.notes %}<li>Note: <a href="{{ root }}{{ n.url }}">{{ n.title }}</a></li>{% endfor %}
+{% for p in t.projects %}<li>Project: <a href="{{ root }}projects.html#{{ p.slug }}">{{ p.title | md }}</a></li>{% endfor %}
+{% for r in t.resources %}<li>Resource: {% if r.url %}<a href="{{ r.url }}">{{ r.title | md }}</a>{% else %}{{ r.title | md }}{% endif %}{% if r.by %} <span class="by">{{ r.by }}</span>{% endif %}</li>{% endfor %}
+</ul>
+</section>
+{% endfor %}
+{% endblock %}

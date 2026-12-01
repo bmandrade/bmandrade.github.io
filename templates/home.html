@@ -1,27 +1,87 @@
 {% extends "base.html" %}
+{% from "_macros.html" import note_line, pub_line %}
+{% block head %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "Person", "name": site.name, "alternateName": site.short_name,
+    "url": site.base_url ~ "/", "email": "mailto:" ~ site.email,
+    "affiliation": {"@type": "CollegeOrUniversity", "name": site.affiliation},
+    "knowsAbout": ["Materials physics", "Low-dimensional materials", "Computational materials physics", "Nanoscience"],
+    "sameAs": ["https://orcid.org/" ~ site.orcid, "https://github.com/" ~ site.github]} | tojson }}
+</script>
+{% endblock %}
 {% block main %}
-<h1 class="home-name">{{ site.name }}</h1>
+<h1 class="home-name">{{ site.short_name }}</h1>
 <p class="fields">{{ site.tagline }}</p>
 
-{{ body | mdblock }}
+<div class="intro">{{ body | mdblock }}</div>
 
-<p class="links">
-{% for item in site.nav %}<a href="{{ root }}{{ item.href }}">{{ item.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
-</p>
+<section aria-labelledby="h-research">
+<h2 id="h-research"><a href="research.html">Research</a></h2>
+<dl class="themes">
+{% for th in research.themes %}
+  <dt><a href="research.html#{{ th.id }}">{{ th.title }}</a></dt>
+  <dd>{{ th.question | md }}</dd>
+{% endfor %}
+</dl>
+</section>
 
-<h2>Currently</h2>
+<section aria-labelledby="h-projects">
+<h2 id="h-projects"><a href="projects.html">Projects</a></h2>
+{% set featured = projects.projects | selectattr("featured") | list %}
+<ul class="plain">
+{% for p in (featured or projects.projects)[:4] %}
+  <li><a href="projects.html#{{ p.slug }}">{{ p.title | md }}</a> <span class="meta">· {{ p.status }}</span></li>
+{% endfor %}
+</ul>
+</section>
+
+<section aria-labelledby="h-notes">
+<h2 id="h-notes"><a href="notes.html">Notes</a></h2>
+<ul class="notes">
+{% for n in notes[:4] %}{{ note_line(n, "", false) }}{% endfor %}
+</ul>
+</section>
+
+<section aria-labelledby="h-resources">
+<h2 id="h-resources"><a href="resources.html">Resources</a></h2>
+<ul class="plain">
+{% for cat in resources.categories %}{% for r in cat["items"] if r.featured %}
+  <li>{% if r.url %}<a href="{{ r.url }}">{{ r.title | md }}</a>{% else %}{{ r.title | md }}{% endif %}{% if r.by %} <span class="by">({{ r.by }})</span>{% endif %}</li>
+{% endfor %}{% endfor %}
+</ul>
+<p class="meta"><a href="resources.html">All resources</a>, in {{ resources.categories | length }} categories.</p>
+</section>
+
+<section aria-labelledby="h-currently">
+<h2 id="h-currently">Currently</h2>
 <ul class="plain">
 {% for c in site.currently %}
   <li>{{ c | md }}</li>
 {% endfor %}
 </ul>
+<p class="learning-line">
+{% for g in site.learning.groups %}<b>{{ g.name }}</b> <span class="meta">({{ g.note | md }})</span>: {{ g["items"] | join(", ") }}.{% if not loop.last %}<br>{% endif %}{% endfor %}
+ <a href="research.html#learning">More</a>
+</p>
+</section>
 
-{% if notes %}
-<h2>Recent notes</h2>
-<ul class="index">
-{% for n in notes[:4] %}
-  <li><span class="when">{{ n.date | date("%b %Y") }}</span> <a href="{{ root }}notes/{{ n.slug }}.html">{{ n.title }}</a></li>
-{% endfor %}
+<section aria-labelledby="h-papers">
+<h2 id="h-papers"><a href="papers.html">Papers</a></h2>
+<ul class="plain">
+{% for sec in pubs.sections %}{% for p in sec["items"] %}
+  <li>{{ pub_line(p) }} <span class="meta">({{ sec.title | lower }})</span></li>
+{% endfor %}{% endfor %}
 </ul>
-{% endif %}
+</section>
+
+<section aria-labelledby="h-links">
+<h2 id="h-links">Links</h2>
+<p class="links">
+  <a href="https://github.com/{{ site.github }}">GitHub</a> ·
+  <a href="https://orcid.org/{{ site.orcid }}">ORCID</a> ·
+  <a href="cv.html">CV</a> ·
+  <a href="mailto:{{ site.email }}">Email</a> ·
+  <a href="feed.xml">RSS</a>
+</p>
+</section>
 {% endblock %}

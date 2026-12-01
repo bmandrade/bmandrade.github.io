@@ -1,13 +1,16 @@
 ---
 title: About
+description: Who I am, what I study, and where I'm heading.
 ---
 
-I'm Benedick Andrade, a physics student currently doing an M.Sc. in Materials Physics and Nanoscience at the University of Bologna. Before Bologna I studied physics at Mapúa University in Manila, where I wrote my first paper, on the density of states of confined electron gases. [[TODO: check this sentence: degree name and years]]
+I'm Benedick Andrade. I'm doing an M.Sc. in Materials Physics and Nanoscience at the University of Bologna, after studying physics at Mapúa University in Manila. [[TODO: check: degree name and years]]
 
-The questions I come back to are about scale and dimension. Why does squeezing a material in one direction change how many electrons it can hold at a given energy? When does a nanometre-thin film stop being a thin version of the bulk and become something new? Which parts of a material's behaviour follow from symmetry and counting, and which parts need a full calculation?
+**Why materials.** My first paper started from a simple question: why does squeezing a material in one direction change how many electrons it can hold at a given energy? Questions like that are what draw me to the field. Symmetry and counting arguments get you surprisingly far, and then they stop, and you have to compute or measure. [[TODO: the motivations on this page are drafted for you; rewrite them in your own words]]
 
-So far I've answered such questions with pen and paper, then with simulations: DFT, tight binding, and molecular dynamics with machine-learned potentials. I enjoy both. But I've noticed that the parts of papers I trust most are where a calculation meets a measurement, and I want to be able to produce both halves. My plan is to move toward experimental materials physics without giving up the theory.
+**What I do now.** Most of my time goes to simulation. I run molecular dynamics of hydrogen on calcite at high pressure and temperature, using a machine-learning potential trained to reproduce DFT, and I write small codes to make textbook objects like band structures and densities of states concrete.
 
-The research environment I'm looking for is a group where theorists and experimentalists actually talk. Ideally there's a lab working on low-dimensional or quantum materials, and students are expected to understand the physics behind the instrument, not just operate it.
+**What I'm trying to learn.** How to tell when a model can be trusted, and how to take a measurement myself. The parts of papers I trust most are where a calculation meets an experiment, and so far I've only been able to produce one half of that. The [learning list](research.html#learning) is the honest version of where I am.
 
-This site is my public notebook: [notes](notes.html) I've written up, [reading](reading.html) I've found worth the time, and [code](code.html). Outside physics, [[TODO: optional, one line about something else you do]].
+**Where I'm heading.** A PhD in a group where theory and experiment sit in the same room, ideally working on low-dimensional or quantum materials, where I can build experimental skills without giving up the theory.
+
+This site is where I keep the work in public: [notes](notes.html), [resources](resources.html) worth reading, and [code](code.html). The best way to reach me is [email](contact.html).

@@ -1,0 +1,19 @@
+{# Small pieces shared between templates. #}
+
+{% macro tag_links(tags, root) -%}
+{% if tags %}<span class="tags">{% for t in tags %}<a href="{{ root }}tags.html#{{ t | slug }}">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+{%- endmacro %}
+
+{% macro note_line(n, root, show_summary=true) -%}
+<li>
+  <a href="{{ root }}{{ n.url }}">{{ n.title }}</a>{% if n.status == "draft" %} <span class="status">draft</span>{% endif %}
+  <span class="meta">· {{ n.date | date("%b %Y") }}</span>
+  {% if show_summary and n.summary %}<span class="summary">{{ n.summary | md }}</span>{% endif %}
+</li>
+{%- endmacro %}
+
+{% macro pub_line(p) -%}
+<span class="ptitle">{{ p.title | md }}</span>.
+<span class="authors">{{ p.authors | md }}</span>.
+<span class="venue">{{ p.venue | md }}{% if p.year %}, {{ p.year }}{% endif %}</span>.
+{%- endmacro %}
